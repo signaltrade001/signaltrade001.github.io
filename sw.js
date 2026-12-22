@@ -1,4 +1,4 @@
-```javascript
+javascript
 const CACHE_NAME = 'signal-pro-shell-v3';
 const APP_SHELL = [
   './',
@@ -79,4 +79,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-```
