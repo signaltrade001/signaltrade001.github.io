@@ -1,8 +1,10 @@
-const CACHE_NAME = 'signal-pro-shell-v2';
+```javascript
+const CACHE_NAME = 'signal-pro-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.png'
 ];
 
 // External live APIs/WebSockets must never be cached
@@ -77,3 +79,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+```
