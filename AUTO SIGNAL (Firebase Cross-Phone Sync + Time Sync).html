@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- PWA SETTINGS -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  
+  <title>AUTO SIGNAL</title>
+  <style>
+    /* =========================================================
+       ZONE 1: SYSTEM THEME (DEEP BLACK 4K OPTIMIZED)
+       ========================================================= */
+    :root {
+      /* DEFAULT BLACK THEME */
+      --bg-color: #000000;
+      --panel-bg: #050505;
+      --card-bg: #0b0b0e;
+      --card-border: #1d212b;
+      --border-color: #171a22;
+      --border-bright: #2e3545;
+      --accent-green: #00e676;
+      --accent-red: #ff1744;
+      --accent-blue: #00b0ff;
+      --accent-purple: #b366ff;
+      --accent-gold: #ffd700;
+      --accent-cyan: #00f2fe;
+      --text-main: #f4f8ff;
+      --text-sub: #a9b7cc;
+      --input-bg: #030305;
+      --btn-hover: #1a202e;
+      --glow-text: 0 0 8px rgba(244, 248, 255, 0.22);
+      --glow-sub: 0 0 5px rgba(169, 183, 204, 0.16);
+      --glow-title: 0 0 10px rgba(0, 242, 254, 0.55), 0 0 22px rgba(0, 242, 254, 0.25);
+      --font-family: "Noto Sans Lao", "Phetsarath OT", "Saysettha OT", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dim"] {
+      --bg-color: #101622;
+      --panel-bg: #151e2c;
+      --card-bg: #1b2638;
+      --card-border: #2a3952;
+      --border-color: #243248;
+      --border-bright: #3a4f70;
+      --accent-green: #00e676;
+      --accent-red: #ff335c;
+      --accent-blue: #33c2ff;
+      --accent-purple: #b366ff;
+      --accent-gold: #ffdf33;
+      --accent-cyan: #1ae7ff;
+      --text-main: #f4f8ff;
+      --text-sub: #a8bbd1;
+      --input-bg: #121a26;
+      --btn-hover: #283852;
+      --glow-text: 0 0 7px rgba(244, 248, 255, 0.18);
+      --glow-sub: 0 0 4px rgba(168, 187, 209, 0.12);
+      --glow-title: 0 0 10px rgba(26, 231, 255, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #eef1f5;
+      --panel-bg: #ffffff;
+      --card-bg: #f7f9fc;
+      --card-border: #dcdfe6;
+      --border-color: #e4e7ed;
+      --border-bright: #c0c4cc;
+      --accent-green: #00a854;
+      --accent-red: #d9363e;
+      --accent-blue: #0088cc;
+      --accent-purple: #8200db;
+      --accent-gold: #d48806;
+      --accent-cyan: #008b99;
+      --text-main: #11161f;
+      --text-sub: #535b66;
+      --input-bg: #edf0f5;
+      --btn-hover: #e2e7f0;
+      --glow-text: none;
+      --glow-sub: none;
+      --glow-title: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-color); }
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+    html, body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 10px 12px 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 0 14px 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      contain: layout style;
+    }
+
+    @media (min-width: 850px) {
+      body { padding: 18px 24px 32px; }
+      .app-container {
+        max-width: 820px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 0 20px 20px;
+      }
+    }
+
+    /* Sticky Centered Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 12px 2px 10px;
+      background-color: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    [data-theme="dim"] .header { background-color: rgba(21, 30, 44, 0.92); }
+    [data-theme="light"] .header { background-color: rgba(255, 255, 255, 0.92); }
+
+    .header-spacer { justify-self: start; }
+    .header-center {
+      justify-self: center;
+      text-align: center;
+    }
+    .header-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1.4px;
+      white-space: nowrap;
+      text-shadow: var(--glow-title);
+      padding: 2px 0;
+      border: none;
+      background: transparent;
+      display: inline-block;
+    }
+    [data-theme="light"] .header-title { color: var(--text-main); }
+
+    .header-actions {
+      justify-self: end;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .icon-btn-small {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn-small:hover {
+      color: var(--text-main);
+      border-color: var(--border-bright);
+      background: var(--btn-hover);
+    }
+
+    .settings-btn-mini {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      opacity: 0.52;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    [data-theme="light"] .settings-btn-mini { border-color: rgba(0, 0, 0, 0.12); }
+    .settings-btn-mini:hover {
+      opacity: 1;
+      background: var(--card-bg);
+      border-color: var(--border-bright);
+    }
+
+    .financial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .fin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 10px 6px;
+      border-radius: 12px;
+      text-align: center;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+    }
+    .fin-label {
+      font-size: 0.64rem;
+      color: var(--text-sub);
+      font-weight: 800;
+      text-shadow: var(--glow-sub);
+      white-space: nowrap;
+    }
+    .fin-value {
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-shadow: var(--glow-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 9px 4px;
+      border-radius: 10px;
+      text-align: center;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.62rem;
+      color: var(--text-sub);
+      font-weight: 800;
+      text-shadow: var(--glow-sub);
+    }
+    .stat-value {
+      font-size: 0.92rem;
+      font-weight: 900;
+      text-shadow: var(--glow-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 40;
+    }
+
+    .pair-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+    .pair-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 2px 4px;
+      margin-left: -4px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+    .pair-header:hover { background: rgba(255, 255, 255, 0.06); }
+    [data-theme="light"] .pair-header:hover { background: rgba(0, 0, 0, 0.05); }
+    .pair-logo { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; }
+    .pair-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-shadow: var(--glow-text);
+      white-space: nowrap;
+    }
+    .pair-price {
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin-top: 4px;
+      font-family: monospace;
+      color: var(--text-main);
+      text-shadow: var(--glow-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pair-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 170px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: #08090d;
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 200;
+    }
+    [data-theme="dim"] .pair-dropdown-menu { background: #182233; }
+    [data-theme="light"] .pair-dropdown-menu { background: #ffffff; box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
+    .pair-dropdown-menu.active { display: flex; }
+
+    .pair-option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-shadow: var(--glow-text);
+      transition: background-color 0.12s ease;
+    }
+    .pair-option-item:hover { background: var(--btn-hover); }
+    .pair-option-item.selected {
+      background: rgba(0, 242, 254, 0.14);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--accent-cyan);
+    }
+    .pair-option-item img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .timer-info { display: flex; flex-direction: column; align-items: center; }
+    .phase-badge {
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: rgba(0, 230, 118, 0.1);
+      color: var(--accent-green);
+      margin-bottom: 4px;
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      text-shadow: 0 0 8px rgba(0, 230, 118, 0.35);
+    }
+    .phase-badge.waiting {
+      background: rgba(255, 215, 0, 0.1);
+      color: var(--accent-gold);
+      border-color: rgba(255, 215, 0, 0.25);
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
+    }
+    .timer-display {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-green);
+      font-family: monospace;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(0, 230, 118, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-display.gold {
+      color: var(--accent-gold);
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+    }
+
+    .winrate-info { display: flex; flex-direction: column; align-items: flex-end; }
+    .winrate-label {
+      font-size: 0.62rem;
+      color: var(--text-sub);
+      font-weight: 800;
+      text-shadow: var(--glow-sub);
+    }
+    .winrate-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+      text-shadow: 0 0 10px rgba(0, 242, 254, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .signal-banner {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .signal-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+      text-shadow: var(--glow-text);
+    }
+    .signal-sub {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      line-height: 1.35;
+      text-shadow: var(--glow-sub);
+    }
+    .signal-banner.buy {
+      border-color: var(--accent-green);
+      background: rgba(0, 230, 118, 0.08);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.16);
+    }
+    .signal-banner.buy .signal-title { color: var(--accent-green); text-shadow: 0 0 10px rgba(0, 230, 118, 0.45); }
+    .signal-banner.sell {
+      border-color: var(--accent-red);
+      background: rgba(255, 23, 68, 0.08);
+      box-shadow: 0 0 20px rgba(255, 23, 68, 0.16);
+    }
+    .signal-banner.sell .signal-title { color: var(--accent-red); text-shadow: 0 0 10px rgba(255, 23, 68, 0.45); }
+    .signal-banner.pending {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.08);
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.16);
+    }
+    .signal-banner.pending .signal-title { color: var(--accent-cyan); text-shadow: 0 0 10px rgba(0, 242, 254, 0.45); }
+    .signal-banner.wait {
+      border-color: var(--accent-gold);
+      background: rgba(255, 215, 0, 0.08);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.16);
+    }
+    .signal-banner.wait .signal-title { color: var(--accent-gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.45); }
+    .signal-banner.purple {
+      border-color: var(--accent-purple);
+      background: rgba(179, 102, 255, 0.1);
+      box-shadow: 0 0 20px rgba(179, 102, 255, 0.18);
+    }
+    .signal-banner.purple .signal-title { color: var(--accent-purple); text-shadow: 0 0 10px rgba(179, 102, 255, 0.45); }
+
+    .bot-control-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #fff;
+      background: #ff1744;
+      box-shadow: 0 4px 18px rgba(255, 23, 68, 0.4);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .bot-control-btn:active { transform: scale(0.99); }
+    .bot-control-btn.stopped {
+      background: var(--accent-green);
+      color: #000;
+      text-shadow: none;
+      box-shadow: 0 4px 18px rgba(0, 230, 118, 0.4);
+    }
+    .bot-control-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+    .history-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      contain: layout style;
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-shadow: var(--glow-text);
+    }
+    .history-table-wrapper { max-height: 480px; overflow-y: auto; width: 100%; border-radius: 8px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 0.72rem; text-align: left; }
+    th {
+      padding: 6px 4px;
+      color: var(--text-sub);
+      position: sticky;
+      top: 0;
+      background: var(--card-bg);
+      font-weight: 700;
+      z-index: 2;
+      text-shadow: var(--glow-sub);
+      white-space: nowrap;
+    }
+    tbody tr { background: var(--input-bg); }
+    td { padding: 8px 4px; font-weight: 600; white-space: nowrap; color: var(--text-main); text-shadow: var(--glow-text); }
+    tr.row-win td:first-child { border-left: 2px solid var(--accent-green); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    tr.row-loss td:first-child { border-left: 2px solid var(--accent-red); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    tr.row-draw td:first-child { border-left: 2px solid var(--text-main); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    tr.row-pending td:first-child { border-left: 2px solid var(--accent-gold); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    .pair-cell { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+    .pair-cell img { width: 14px; height: 14px; border-radius: 50%; }
+    .badge-buy { color: var(--accent-green); font-weight: 800; text-shadow: 0 0 8px rgba(0, 230, 118, 0.35); }
+    .badge-sell { color: var(--accent-red); font-weight: 800; text-shadow: 0 0 8px rgba(255, 23, 68, 0.35); }
+    .amt-yellow { color: var(--accent-gold); font-weight: bold; text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); }
+
+    /* =========================================================
+       ZONE 2: COMPACT & PROFESSIONAL MODAL SETTINGS UI
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      width: 94%;
+      max-width: 450px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8);
+      max-height: 88vh;
+      font-size: 0.75rem;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      text-shadow: var(--glow-text);
+    }
+    .settings-nav {
+      display: flex;
+      gap: 4px;
+      background: var(--input-bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 6px 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.65rem;
+      font-weight: 800;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--accent-cyan);
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .settings-body {
+      overflow-y: auto;
+      max-height: 58vh;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tab-content { display: none; flex-direction: column; gap: 8px; }
+    .tab-content.active { display: flex; }
+    .settings-group {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .group-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.3px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border-color);
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.3);
+    }
+    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group label { font-size: 0.64rem; color: var(--text-sub); font-weight: 700; text-shadow: var(--glow-sub); }
+    .field-group select, .field-group input {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 8px;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.72rem;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    .field-group select:focus, .field-group input:focus { border-color: var(--accent-cyan); }
+    .btn-reset-icon {
+      background: rgba(255, 23, 68, 0.15);
+      border: 1px solid rgba(255, 23, 68, 0.4);
+      color: var(--accent-red);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-weight: 800;
+    }
+    .btn-reset-icon:hover { background: var(--accent-red); color: #ffffff; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-color);
+    }
+    .btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.72rem;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent-cyan); color: #000; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary { background: var(--border-color); color: var(--text-main); }
+    .btn-secondary:hover { background: var(--border-bright); }
+
+    /* PRO: Connection Status Badge (Item 5) */
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--accent-gold);
+    }
+    .conn-dot.online { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+    .conn-dot.reconnecting { background: var(--accent-gold); box-shadow: 0 0 6px var(--accent-gold); }
+    .conn-dot.offline { background: var(--accent-red); box-shadow: 0 0 6px var(--accent-red); }
+
+    /* PRO: Multi-Pair Scanner Tag inside dropdown (Item 2) */
+    .pair-option-item { justify-content: space-between; }
+    .pair-option-left { display: flex; align-items: center; gap: 8px; }
+    .pair-scan-tag {
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+    .pair-scan-tag.scan-buy { color: var(--accent-green); background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.3); }
+    .pair-scan-tag.scan-sell { color: var(--accent-red); background: rgba(255, 23, 68, 0.12); border: 1px solid rgba(255, 23, 68, 0.3); }
+    .pair-scan-tag.scan-wait { color: var(--text-sub); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); }
+    .pair-option-item.best-pick { border: 1px solid rgba(255, 215, 0, 0.45); }
+
+    /* LOGIN OVERLAY (MATCHES PROVIDED DESIGN) */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .login-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1.5px solid #93c5fd;
+      border-top: 5px solid #2563eb;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 28px 22px 26px;
+      text-align: center;
+      color: #0f172a;
+      user-select: text;
+    }
+    .login-icon-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .login-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #020617;
+      margin-bottom: 4px;
+    }
+    .login-subtitle {
+      font-size: 0.82rem;
+      color: #334155;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .login-field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .login-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #020617;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .login-input-icon {
+      position: absolute;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .login-input-wrap input {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: text;
+    }
+    .login-input-wrap input::placeholder { color: #94a3b8; }
+    .login-input-wrap input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .login-error {
+      min-height: 18px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin: -4px 0 10px;
+      text-align: center;
+    }
+    .login-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .login-btn:hover { background: #1d4ed8; }
+    .login-btn:active { transform: scale(0.99); }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm" onsubmit="return handleLoginSubmit(event)">
+      <div class="login-icon-wrap">
+        <img src="./icon.png" alt="SIGNAL PRO" style="width: 68px; height: 68px; border-radius: 16px; object-fit: contain; background: #ffffff; border: 1.5px solid #e2e8f0; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);">
+      </div>
+      <div class="login-title">SIGNAL PRO</div>
+      <div class="login-subtitle">ກະລຸນາເຂົ້າສູ່ລະບົບເພື່ອໃຊ້ງານ</div>
+
+      <div class="login-field">
+        <label for="loginUsername">USERNAME</label>
+        <div class="login-input-wrap">
+          <span class="login-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+            </svg>
+          </span>
+          <input type="text" id="loginUsername" placeholder="ປ້ອນ Username" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label for="loginPassword">PASSWORD</label>
+        <div class="login-input-wrap">
+          <span class="login-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+            </svg>
+          </span>
+          <input type="password" id="loginPassword" placeholder="ປ້ອນ Password" autocomplete="current-password" required>
+        </div>
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <button type="submit" class="login-btn">
+        <span>LOGIN</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="app-container" id="mainApp">
+    <div class="header">
+      <div class="header-spacer">
+        <div class="conn-badge" id="connBadge" title="ສະຖານະການເຊື່ອມຕໍ່">
+          <span class="conn-dot reconnecting" id="connDot"></span>
+          <span id="connText">...</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <span class="header-title" id="uiAppTitle">AUTO SIGNAL</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn-small settings-btn-mini" onclick="openSettings()" title="ການຕັ້ງຄ່າ">⚙️</button>
+      </div>
+    </div>
+
+    <div class="financial-grid">
+      <div class="fin-card">
+        <div class="fin-label" id="lblVolume">ປະລິມານ</div>
+        <div class="fin-value" style="color: var(--accent-cyan);" id="valVolume">$0.00</div>
+      </div>
+      <div class="fin-card">
+        <div class="fin-label" id="lblProfit">ກຳໄລ / ຂາດທຶນ</div>
+        <div class="fin-value" id="valProfit" style="color: var(--accent-red);">$0.00</div>
+      </div>
+      <div class="fin-card">
+        <div class="fin-label" id="lblBalance">ຍອດເງິນ</div>
+        <div class="fin-value" id="valBalance" style="color: var(--accent-green);">$10000.00</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label" id="lblOrd">ອໍເດີ</div>
+        <div class="stat-value" id="valOrd" style="color: var(--text-main);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblWin">ຊະນະ</div>
+        <div class="stat-value" id="valWin" style="color: var(--accent-green);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblLoss">ເສຍ</div>
+        <div class="stat-value" id="valLoss" style="color: var(--accent-red);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" id="lblDraw">ສະເໝີ</div>
+        <div class="stat-value" id="valDraw" style="color: var(--text-main);">0</div>
+      </div>
+    </div>
+
+    <div class="hud-card">
+      <div class="pair-info" id="pairSelectorWrapper">
+        <div class="pair-header" id="pairHeaderBtn" onclick="togglePairMenu(event)" title="ກົດເພື່ອເລືອກຄູ່ເງິນ">
+          <img id="pairLogo" class="pair-logo" src="https://assets.coingecko.com/coins/images/1/small/bitcoin.png" alt="coin">
+          <span class="pair-name" id="pairSymbol">BTC/USDT</span>
+        </div>
+        <div class="pair-dropdown-menu" id="pairDropdownMenu"></div>
+        <div class="pair-price" id="pairPrice">--</div>
+      </div>
+
+      <div class="timer-info">
+        <div class="phase-badge" id="phaseBadge">📊 ວິເຄາະ</div>
+        <div class="timer-display" id="timerDisplay">--</div>
+      </div>
+
+      <div class="winrate-info">
+        <div class="winrate-label" id="lblWinRate">ອັດຕາຊະນະ</div>
+        <div class="winrate-value" id="winRateDisplay">0.0%</div>
+      </div>
+    </div>
+
+    <div class="signal-banner" id="signalBanner">
+      <div class="signal-title" id="signalTitle">ກຳລັງລໍຖ້າສັນຍານ...</div>
+      <div class="signal-sub" id="signalSub">ກຳລັງວິເຄາະຈາກແຮງຊື້ - ແຮງຂາຍສົດ (Buy/Sell Volume)...</div>
+    </div>
+
+    <button class="bot-control-btn" id="btnToggleBot" onclick="toggleBot()">■ ຢຸດບັອດ</button>
+
+    <div class="history-section">
+      <div class="history-header">
+        <span id="uiHistoryTitle">📜 ປະຫວັດການເທຣດ</span>
+        <button class="icon-btn-small" onclick="clearHistory()" style="font-size: 0.68rem; padding: 3px 8px;">🗑️ ລຶບ</button>
+      </div>
+      <div class="history-table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th id="thTime">ເວລາ</th>
+              <th id="thPair">ຄູ່ເງິນ</th>
+              <th id="thOrder">ຄຳສັ່ງ</th>
+              <th id="thEntry">ລາຄາເຂົ້າ</th>
+              <th id="thClose">ລາຄາປິດ</th>
+              <th id="thAmt">ຈຳນວນ</th>
+              <th style="text-align: right;" id="thResult">ຜົນລັບ</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="uiModalTitle">⚙️ ການຕັ້ງຄ່າລະບົບ</span>
+        <button class="icon-btn-small" onclick="closeSettings()">✕</button>
+      </div>
+
+      <div class="settings-nav">
+        <button class="tab-btn active" onclick="switchTab('tabMoney')" id="tabBtnMoney">💵 ການເງິນ</button>
+        <button class="tab-btn" onclick="switchTab('tabAi')" id="tabBtnAi">⚡ ແຮງຊື້-ຂາຍ</button>
+        <button class="tab-btn" onclick="switchTab('tabDisplay')" id="tabBtnDisplay">🎨 ສະແດງຜົນ</button>
+        <button class="tab-btn" onclick="switchTab('tabApi')" id="tabBtnApi">🔐 ການເຊື່ອມຕໍ່</button>
+      </div>
+
+      <div class="settings-body">
+        <div class="tab-content active" id="tabMoney">
+          <div class="settings-group">
+            <div class="group-title" id="titleMM">💵 ການບໍລິຫານທຶນ ແລະ ການເດີນເງິນ</div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label id="lblCapital">ເງິນທຶນ ($):</label>
+                <select id="selectCapital" onchange="handleCapitalChange(this.value)">
+                  <option value="100">100 $</option>
+                  <option value="1000">1,000 $</option>
+                  <option value="10000" selected>10,000 $</option>
+                  <option value="CUSTOM" id="optCustomCap">ກຳນົດເອງ...</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label id="lblBaseStake">ໄມ້ທຳອິດ ($):</label>
+                <input type="number" id="inputBaseStake" value="10" min="1">
+              </div>
+            </div>
+            <input type="number" id="inputCustomCapital" placeholder="ໃສ່ຈຳນວນເງິນທຶນ..." style="display: none; margin-top: 4px;">
+            <div class="grid-2col">
+              <div class="field-group">
+                <label id="lblMMType">ຮູບແບບການເດີນເງິນ:</label>
+                <select id="selectMMType">
+                  <option value="MARTINGALE" selected>ມາຕິງເກວ</option>
+                  <option value="FIXED">ເງິນຄົງທີ່</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label id="lblMultiplier">ຕົວຄູນ:</label>
+                <input type="number" id="inputMultiplier" value="2.0" step="0.1" min="1.1">
+              </div>
+            </div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label>ເປົ້າກຳໄລ ($):</label>
+                <input type="number" id="inputTakeProfit" value="200">
+              </div>
+              <div class="field-group">
+                <label>ຈຸດຕັດຂາດທຶນ ($):</label>
+                <input type="number" id="inputStopLoss" value="500">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tabAi">
+          <div class="settings-group">
+            <div class="group-title" id="titleAi">⚡ ລະບົບວິເຄາະແຮງຊື້ - ແຮງຂາຍ (Order Flow)</div>
+            <div class="field-group">
+              <label id="lblAiTech">ໂຫມດການຄຳນວນແຮງຊື້-ຂາຍ:</label>
+              <select id="selectTechMode" onchange="handleTechModeChange(this.value)">
+                <option value="PRESSURE_SHORT">ໄລຍະສັ້ນ (15 ວິນາທີຫຼ້າສຸດ)</option>
+                <option value="PRESSURE_FULL" selected>ລະອຽດ (30 ວິນາທີ + ແຮງຊື້ຈິງ)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label id="lblAiMode">ສະຖານະລະບົບວິເຄາະ:</label>
+              <input type="text" id="aiStatusDisplay" readonly value="ເປີດໃຊ້ງານວິເຄາະແຮງຊື້ - ແຮງຂາຍ (Buy/Sell Volume)" style="background: var(--input-bg); color: var(--accent-green); font-weight: bold;">
+            </div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label id="lblOffset">ຊົດເຊີຍວິນາທີ (+/-):</label>
+                <input type="number" id="inputOffset" value="0" onchange="updateOffset(this.value)">
+              </div>
+              <div class="field-group">
+                <label id="lblAiSpeed">ຄວາມໄວການວິເຄາະ:</label>
+                <select id="selectAiSpeed">
+                  <option value="HIGH" selected>ຄວາມແມ່ນຍຳສູງ (30 ວິ)</option>
+                  <option value="ULTRA">ວິເຄາະໄວພິເສດ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tabDisplay">
+          <div class="settings-group">
+            <div class="group-title" id="titleDisplay">🖥️ ສະແດງຜົນ, ສີພື້ນຫຼັງ ແລະ ສຽງ</div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label id="lblTheme">ສີພື້ນຫຼັງລະບົບ:</label>
+                <select id="selectTheme" onchange="changeTheme(this.value)">
+                  <option value="dark" selected id="optThemeDark">🌙 ສີດຳ (ມືດ)</option>
+                  <option value="dim" id="optThemeDim">🏙️ ສີສະຫຼົວ</option>
+                  <option value="light" id="optThemeLight">☀️ ສີສະຫວ່າງ</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label id="lblSound">ລະບົບສຽງ:</label>
+                <select id="selectSoundToggle">
+                  <option value="ON" selected id="optSoundOn">🔊 ເປີດ</option>
+                  <option value="OFF" id="optSoundOff">🔇 ປິດ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tabApi">
+          <div class="settings-group">
+            <div class="group-title" id="titleApi">🔐 ການເຊື່ອມຕໍ່ ແລະ ການແຈ້ງເຕືອນ</div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label id="lblApi">ລະຫັດ API ໂບຣກເກີ:</label>
+                <input type="password" id="inputApiKey" placeholder="ໃສ່ລະຫັດ API...">
+              </div>
+              <div class="field-group">
+                <label id="lblWebhook">ລິ້ງ Discord Webhook:</label>
+                <input type="text" id="inputWebhook" placeholder="ໃສ່ລິ້ງ Webhook...">
+              </div>
+            </div>
+            <div class="grid-2col">
+              <div class="field-group">
+                <label>ໂທເຄັນ Telegram:</label>
+                <input type="password" id="inputTelegramToken" placeholder="ໃສ່ໂທເຄັນ...">
+              </div>
+              <div class="field-group">
+                <label>ໄອດີແຊັດ Telegram:</label>
+                <input type="text" id="inputTelegramChatId" placeholder="ໃສ່ໄອດີແຊັດ...">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-reset-icon" onclick="resetAllTradingData()" title="ລີເຊັດຂໍ້ມູນ">🗑️ ລີເຊັດ</button>
+        <button class="btn btn-secondary" id="btnCancel" onclick="closeSettings()">ຍົກເລີກ</button>
+        <button class="btn btn-primary" id="btnSave" onclick="saveSettings()">ບັນທຶກ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* LOGIN OVERLAY AUTH (CLIENT-SIDE SHA-256 HASH) */
+    const AUTH_USER_HASH = '3ac68ff5a4a518abcb3f045166a828e08a530df7bbc2b97f9845276e29ada72f';
+    const AUTH_PASS_HASH = '5a352399157b76272ca75c8c1772b2e5d78fb7c77cf30a8a5fa7bf759930bf62';
+    const AUTH_SESSION_KEY = 'signal_pro_auth_ok';
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function unlockLoginOverlay() {
+      const overlay = document.getElementById('loginOverlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    async function handleLoginSubmit(e) {
+      if (e) e.preventDefault();
+      const userEl = document.getElementById('loginUsername');
+      const passEl = document.getElementById('loginPassword');
+      const errEl = document.getElementById('loginError');
+      const u = (userEl ? userEl.value : '').trim();
+      const p = passEl ? passEl.value : '';
+      try {
+        const [uh, ph] = await Promise.all([sha256Hex(u), sha256Hex(p)]);
+        if (uh === AUTH_USER_HASH && ph === AUTH_PASS_HASH) {
+          sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+          if (errEl) errEl.innerText = '';
+          unlockLoginOverlay();
+          if (typeof initAudio === 'function') initAudio();
+        } else {
+          if (errEl) errEl.innerText = 'Username ຫຼື Password ບໍ່ຖືກຕ້ອງ';
+          if (passEl) { passEl.value = ''; passEl.focus(); }
+        }
+      } catch (err) {
+        if (errEl) errEl.innerText = 'ບໍ່ສາມາດກວດສອບໄດ້ (ກະລຸນາເປີດຜ່ານ HTTPS)';
+      }
+      return false;
+    }
+
+    if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
+      document.addEventListener('DOMContentLoaded', unlockLoginOverlay);
+    }
+
+    const PAIRS_CONFIG = {
+      'BTCUSDT':  { name: 'BTC/USDT', shortName: 'BTC', offset: -5,  price: 0, logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'ETHUSDT':  { name: 'ETH/USDT', shortName: 'ETH', offset: -11, price: 0, logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'BNBUSDT':  { name: 'BNB/USDT', shortName: 'BNB', offset: 30,  price: 0, logo: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'SOLUSDT':  { name: 'SOL/USDT', shortName: 'SOL', offset: 24,  price: 0, logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'SUIUSDT':  { name: 'SUI/USDT', shortName: 'SUI', offset: 20,  price: 0, logo: 'https://assets.coingecko.com/coins/images/26375/small/sui-ocean-square.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'XRPUSDT':  { name: 'XRP/USDT', shortName: 'XRP', offset: -26, price: 0, logo: 'https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'DOGEUSDT': { name: 'DOGE/USDT', shortName: 'DOGE', offset: -21, price: 0, logo: 'https://assets.coingecko.com/coins/images/5/small/dogecoin.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'TRXUSDT':  { name: 'TRX/USDT', shortName: 'TRX', offset: 14,  price: 0, logo: 'https://assets.coingecko.com/coins/images/1094/small/tron-logo.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'PAXGUSDT': { name: 'GOLD/USDT', shortName: 'GOLD', offset: -17, price: 0, logo: 'https://img.icons8.com/color/96/gold-bars.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null },
+      'XAGUSDT':  { name: 'SILVER/USDT', shortName: 'SILVER', offset: 10, price: 0, logo: 'https://img.icons8.com/color/96/silver-bars.png', buyVolHistory: [], sellVolHistory: [], candles: [], orderBook: { bidVol: 0, askVol: 0, ratio: 50, updatedAt: 0 }, lastScan: null }
+    };
+
+    const I18N = {
+      lo: {
+        appTitle: "AUTO SIGNAL",
+        modalTitle: "⚙️ ການຕັ້ງຄ່າລະບົບ",
+        cancel: "ຍົກເລີກ",
+        save: "ບັນທຶກ",
+        historyTitle: "📜 ປະຫວັດການເທຣດ",
+        btnStop: "■ ຢຸດບັອດ",
+        btnStart: "▶ ເລີ່ມບັອດ",
+        botStoppedTitle: "ຢຸດບັອດແລ້ວ",
+        botStoppedSub: "ກົດ ເລີ່ມບັອດ ເພື່ອເລີ່ມລະບົບເທຣດ",
+        awaitingTitle: "ກຳລັງລໍຖ້າສັນຍານ...",
+        awaitingSub: "ກຳລັງວິເຄາະຈາກແຮງຊື້ - ແຮງຂາຍສົດ (Buy/Sell Volume)...",
+        analyze: "📊 ວິເຄາະ",
+        waiting: "⏳ ລໍຖ້າ",
+        marketClosedTitle: "🚫 ຕະຫຼາດປິດ",
+        marketClosedSub: "ຕະຫຼາດປິດການເທຣດຊົ່ວຄາວສຳລັບຄູ່ເງິນນີ້",
+        toastExit: "ກົດອີກຄັ້ງໜຶ່ງເພື່ອອອກຈາກລະບົບ",
+        resetConfirm: "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລີເຊັດ ອໍເດີ, ຊະນະ, ເສຍ, ສະເໝີ, ປະຫວັດການເທຣດ, ກຳໄລ ແລະ ເງິນທຶນ ທັງໝົດ?",
+        resetSuccess: "ລີເຊັດຂໍ້ມູນທັງໝົດ ສຳເລັດແລ້ວ!",
+        exitConfirm: "ຕ້ອງການອອກຈາກລະບົບ ຫຼື ບໍ່?"
+      }
+    };
+
+    const currentLang = 'lo';
+    let currentTheme = 'dark';
+    let activePairKey = 'BTCUSDT';
+    let isBotRunning = true;
+    let isSystemVerified = true;
+
+    let techStrategyMode = 'PRESSURE_FULL';
+
+    let baseCapital = 10000;
+    let baseStake = 10;
+    let currentStake = 10;
+    let mmStrategy = 'MARTINGALE';
+    let mmMultiplier = 2.0; 
+    let targetTakeProfit = 200;
+    let limitStopLoss = 500;
+    let isSoundEnabled = true;
+
+    let stats = { ord: 0, win: 0, loss: 0, draw: 0, currWinStreak: 0, currLossStreak: 0, volume: 0, profit: 0, balance: 10000 };
+    let brokerApiKey = "", discordWebhookUrl = "", telegramToken = "", telegramChatId = "";
+    let activeTrade = null, currentSignal = null, currentAiInfo = null, isSignalLocked = false, completedTrades = [];
+    let hasSpokenVoice = false, binanceTimeOffsetMs = 0;
+    let is10sWaitingActive = false;
+
+    // ຕົວປ່ຽນສຳລັບ XR Trade Sync (ເວລາ + ລາຄາ)
+    let lastXrSyncMs = 0;
+    const FIREBASE_DB_URL = "https://signal-trade-cacff-default-rtdb.firebaseio.com";
+
+    // ປ້ອງກັນກົດຍ້ອນກັບແລ້ວຫຼຸດ
+    let backSwipeCount = 0;
+    let backSwipeTimer = null;
+
+    function handleDoubleSwipeBack() {
+      backSwipeCount++;
+      if (backSwipeCount === 1) {
+        const banner = document.createElement('div');
+        banner.id = 'exitToast';
+        banner.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.9); color:#fff; padding:8px 16px; border-radius:20px; border:1px solid #2e3545; font-size:0.75rem; z-index:9999; text-align:center; pointer-events:none;';
+        banner.innerText = I18N[currentLang].toastExit;
+        document.body.appendChild(banner);
+
+        backSwipeTimer = setTimeout(() => {
+          backSwipeCount = 0;
+          const el = document.getElementById('exitToast');
+          if (el) el.remove();
+        }, 2000);
+      } else if (backSwipeCount >= 2) {
+        clearTimeout(backSwipeTimer);
+        backSwipeCount = 0;
+        const el = document.getElementById('exitToast');
+        if (el) el.remove();
+        if (confirm(I18N[currentLang].exitConfirm)) {
+            sessionStorage.removeItem('dg_app_session_active');
+            location.reload();
+        }
+      }
+    }
+
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', function () {
+      history.pushState(null, null, location.href);
+      handleDoubleSwipeBack();
+    });
+
+    function resetDataOnFreshSession() {
+      stats = { ord: 0, win: 0, loss: 0, draw: 0, currWinStreak: 0, currLossStreak: 0, volume: 0, profit: 0, balance: baseCapital };
+      currentStake = baseStake; completedTrades = []; activeTrade = null;
+      localStorage.removeItem('dg_stats'); localStorage.removeItem('dg_history');
+      localStorage.removeItem('dg_active_trade'); localStorage.removeItem('dg_currentStake');
+    }
+
+    const MAX_CANDLES = 120;
+
+    function upsertCandleFromKline(pairObj, kline) {
+      if (!pairObj || !kline) return;
+      const openTime = Number(kline.t);
+      const openPrice = parseFloat(kline.o);
+      const highPrice = parseFloat(kline.h);
+      const lowPrice = parseFloat(kline.l);
+      const closePrice = parseFloat(kline.c);
+      const totalVol = parseFloat(kline.v) || 0;
+      const takerBuyVol = parseFloat(kline.V);
+
+      let buyVol = 0;
+      let sellVol = 0;
+      if (!isNaN(takerBuyVol) && totalVol > 0) {
+        buyVol = Math.max(0, takerBuyVol);
+        sellVol = Math.max(0, totalVol - buyVol);
+      } else if (totalVol > 0) {
+        if (closePrice >= openPrice) {
+          buyVol = totalVol;
+          sellVol = 0;
+        } else {
+          buyVol = 0;
+          sellVol = totalVol;
+        }
+      }
+
+      const candle = {
+        t: openTime,
+        o: openPrice,
+        h: highPrice,
+        l: lowPrice,
+        c: closePrice,
+        v: totalVol,
+        buyVol: buyVol,
+        sellVol: sellVol,
+        closed: Boolean(kline.x)
+      };
+
+      const arr = pairObj.candles;
+      if (arr.length > 0 && arr[arr.length - 1].t === openTime) {
+        arr[arr.length - 1] = candle;
+      } else if (arr.length === 0 || openTime > arr[arr.length - 1].t) {
+        arr.push(candle);
+        if (arr.length > MAX_CANDLES) arr.shift();
+      } else {
+        return;
+      }
+
+      pairObj.price = closePrice;
+      pairObj.buyVolHistory = arr.slice(-60).map(c => c.buyVol);
+      pairObj.sellVolHistory = arr.slice(-60).map(c => c.sellVol);
+    }
+
+    async function seedPairKlines(symbol) {
+      const pairObj = PAIRS_CONFIG[symbol];
+      if (!pairObj || isMarketClosed(symbol)) return;
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=1s&limit=60`, { signal: controller.signal });
+        clearTimeout(tid);
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) return;
+
+        const seeded = rows.map(r => {
+          const openPrice = parseFloat(r[1]);
+          const closePrice = parseFloat(r[4]);
+          const totalVol = parseFloat(r[5]) || 0;
+          const takerBuyVol = parseFloat(r[9]);
+          let buyVol = 0, sellVol = 0;
+          if (!isNaN(takerBuyVol) && totalVol > 0) {
+            buyVol = Math.max(0, takerBuyVol);
+            sellVol = Math.max(0, totalVol - buyVol);
+          } else if (totalVol > 0) {
+            buyVol = closePrice >= openPrice ? totalVol : 0;
+            sellVol = closePrice >= openPrice ? 0 : totalVol;
+          }
+          return {
+            t: Number(r[0]),
+            o: openPrice,
+            h: parseFloat(r[2]),
+            l: parseFloat(r[3]),
+            c: closePrice,
+            v: totalVol,
+            buyVol,
+            sellVol,
+            closed: true
+          };
+        });
+
+        const latestSeededTime = seeded[seeded.length - 1].t;
+        const newerLive = pairObj.candles.filter(c => c.t > latestSeededTime);
+        pairObj.candles = seeded.concat(newerLive).slice(-MAX_CANDLES);
+        pairObj.price = pairObj.candles[pairObj.candles.length - 1].c;
+        pairObj.buyVolHistory = pairObj.candles.slice(-60).map(c => c.buyVol);
+        pairObj.sellVolHistory = pairObj.candles.slice(-60).map(c => c.sellVol);
+        if (symbol === activePairKey) updatePriceUI();
+      } catch (e) {}
+    }
+
+    async function seedInitialKlines() {
+      const symbols = Object.keys(PAIRS_CONFIG);
+      await Promise.allSettled(symbols.map(s => seedPairKlines(s)));
+      scanAllPairs();
+    }
+
+    async function fetchOrderBookImbalance(symbol) {
+      const pairObj = PAIRS_CONFIG[symbol];
+      if (!pairObj || isMarketClosed(symbol)) return;
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(`https://api.binance.com/api/v3/depth?symbol=${symbol}&limit=10`, { signal: controller.signal });
+        clearTimeout(tid);
+        if (!res.ok) return;
+        const book = await res.json();
+        if (!book || !Array.isArray(book.bids) || !Array.isArray(book.asks)) return;
+        let bidVol = 0, askVol = 0;
+        for (const b of book.bids) bidVol += parseFloat(b[1]) || 0;
+        for (const a of book.asks) askVol += parseFloat(a[1]) || 0;
+        const total = bidVol + askVol;
+        pairObj.orderBook = {
+          bidVol,
+          askVol,
+          ratio: total > 0 ? Math.round((bidVol / total) * 100) : 50,
+          updatedAt: Date.now()
+        };
+      } catch (e) {}
+    }
+
+    function calcEMA(values, period) {
+      if (!values || values.length < period) return null;
+      const k = 2 / (period + 1);
+      let ema = 0;
+      for (let i = 0; i < period; i++) ema += values[i];
+      ema /= period;
+      for (let i = period; i < values.length; i++) {
+        ema = values[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    function calcRSI(closes, period = 14) {
+      if (!closes || closes.length <= period) return 50;
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      let avgGain = gains / period;
+      let avgLoss = losses / period;
+      for (let i = period + 1; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        const gain = diff > 0 ? diff : 0;
+        const loss = diff < 0 ? -diff : 0;
+        avgGain = (avgGain * (period - 1) + gain) / period;
+        avgLoss = (avgLoss * (period - 1) + loss) / period;
+      }
+      if (avgLoss === 0) return avgGain === 0 ? 50 : 100;
+      const rs = avgGain / avgLoss;
+      return 100 - (100 / (1 + rs));
+    }
+
+    function calcATRPercent(candles, period = 14) {
+      if (!candles || candles.length < period + 1) return 0;
+      const start = candles.length - period;
+      let trSum = 0;
+      for (let i = start; i < candles.length; i++) {
+        const curr = candles[i];
+        const prev = candles[i - 1];
+        const tr = Math.max(
+          curr.h - curr.l,
+          Math.abs(curr.h - prev.c),
+          Math.abs(curr.l - prev.c)
+        );
+        trSum += tr;
+      }
+      const atr = trSum / period;
+      const lastClose = candles[candles.length - 1].c;
+      return lastClose > 0 ? (atr / lastClose) * 100 : 0;
+    }
+
+    function evaluateBuySellPressure(symbol, detailedAnalysisSec = 30) {
+      const config = PAIRS_CONFIG[symbol];
+      if (!config || !config.candles || config.candles.length < 5) {
+        return {
+          signal: 'WAIT',
+          confidence: 0,
+          buyPct: 50,
+          sellPct: 50,
+          emaTrend: 'FLAT',
+          rsi: 50,
+          cvdDir: 'FLAT',
+          obRatio: 50,
+          atrPct: 0,
+          strategyText: 'ກຳລັງເກັບຂໍ້ມູນ OHLCV...'
+        };
+      }
+
+      let windowSize = techStrategyMode === 'PRESSURE_SHORT' ? 15 : 30;
+      if (detailedAnalysisSec <= 10) {
+        windowSize = Math.min(windowSize, 12);
+      }
+
+      const slice = config.candles.slice(-windowSize);
+      let totalBuy = 0;
+      let totalSell = 0;
+      let cvdDelta = 0;
+      let firstHalfDelta = 0;
+      let secondHalfDelta = 0;
+      const halfIdx = Math.floor(slice.length / 2);
+
+      for (let i = 0; i < slice.length; i++) {
+        const weight = 1 + (i / slice.length) * 0.6;
+        const b = slice[i].buyVol || 0;
+        const s = slice[i].sellVol || 0;
+        totalBuy += b * weight;
+        totalSell += s * weight;
+        const d = b - s;
+        cvdDelta += d;
+        if (i < halfIdx) firstHalfDelta += d;
+        else secondHalfDelta += d;
+      }
+
+      const totalVol = totalBuy + totalSell;
+      if (totalVol <= 0) {
+        return {
+          signal: 'WAIT',
+          confidence: 0,
+          buyPct: 50,
+          sellPct: 50,
+          emaTrend: 'FLAT',
+          rsi: 50,
+          cvdDir: 'FLAT',
+          obRatio: config.orderBook ? config.orderBook.ratio : 50,
+          atrPct: 0,
+          strategyText: 'ບໍ່ມີປະລິມານການຊື້-ຂາຍ'
+        };
+      }
+
+      const buyPct = Math.round((totalBuy / totalVol) * 100);
+      const sellPct = 100 - buyPct;
+      const baseFlowConf = Math.max(buyPct, sellPct);
+
+      const closes = config.candles.map(c => c.c);
+      const emaFast = calcEMA(closes, 9);
+      const emaSlow = calcEMA(closes, 21);
+      let emaTrend = 'FLAT';
+      if (emaFast !== null && emaSlow !== null) {
+        const spreadPct = emaSlow > 0 ? ((emaFast - emaSlow) / emaSlow) * 100 : 0;
+        if (spreadPct > 0.0005) emaTrend = 'UP';
+        else if (spreadPct < -0.0005) emaTrend = 'DOWN';
+      }
+
+      const rsi = calcRSI(closes, 14);
+
+      let cvdDir = 'FLAT';
+      if (cvdDelta > 0 && secondHalfDelta >= firstHalfDelta) cvdDir = 'UP';
+      else if (cvdDelta < 0 && secondHalfDelta <= firstHalfDelta) cvdDir = 'DOWN';
+      else if (cvdDelta > 0) cvdDir = 'UP_WEAK';
+      else if (cvdDelta < 0) cvdDir = 'DOWN_WEAK';
+
+      const atrPct = calcATRPercent(config.candles, 14);
+      const isDeadMarket = config.candles.length >= 16 && atrPct === 0;
+
+      const hasFreshOB = config.orderBook && (Date.now() - config.orderBook.updatedAt) < 10000;
+      const obRatio = hasFreshOB ? config.orderBook.ratio : 50;
+
+      let candidate = 'WAIT';
+      if (buyPct > sellPct && buyPct >= 55) candidate = 'BUY';
+      else if (sellPct > buyPct && sellPct >= 55) candidate = 'SELL';
+
+      let adjConfidence = baseFlowConf;
+      const tags = [];
+
+      if (isDeadMarket) {
+        return {
+          signal: 'WAIT',
+          confidence: 0,
+          buyPct,
+          sellPct,
+          emaTrend,
+          rsi: Math.round(rsi),
+          cvdDir,
+          obRatio,
+          atrPct,
+          strategyText: `ຕະຫຼາດນິ່ງ (ATR 0%) | ຊື້ ${buyPct}% / ຂາຍ ${sellPct}%`
+        };
+      }
+
+      if (candidate === 'BUY') {
+        if (emaTrend === 'UP') { adjConfidence += 5; tags.push('EMA↑'); }
+        else if (emaTrend === 'DOWN') { adjConfidence -= 7; tags.push('EMA↓'); }
+
+        if (cvdDir === 'UP') { adjConfidence += 4; tags.push('CVD+'); }
+        else if (cvdDir === 'UP_WEAK') { adjConfidence += 2; tags.push('CVD~'); }
+
+        if (hasFreshOB) {
+          if (obRatio >= 55) { adjConfidence += 3; tags.push(`OB ${obRatio}%`); }
+          else if (obRatio <= 42) { adjConfidence -= 4; }
+        }
+
+        if (rsi > 75) {
+          adjConfidence -= 10;
+          tags.push(`RSI ${Math.round(rsi)} ຮ້ອນ`);
+        } else {
+          tags.push(`RSI ${Math.round(rsi)}`);
+        }
+      } else if (candidate === 'SELL') {
+        if (emaTrend === 'DOWN') { adjConfidence += 5; tags.push('EMA↓'); }
+        else if (emaTrend === 'UP') { adjConfidence -= 7; tags.push('EMA↑'); }
+
+        if (cvdDir === 'DOWN') { adjConfidence += 4; tags.push('CVD-'); }
+        else if (cvdDir === 'DOWN_WEAK') { adjConfidence += 2; tags.push('CVD~'); }
+
+        if (hasFreshOB) {
+          if (obRatio <= 45) { adjConfidence += 3; tags.push(`OB ${100 - obRatio}%`); }
+          else if (obRatio >= 58) { adjConfidence -= 4; }
+        }
+
+        if (rsi < 25) {
+          adjConfidence -= 10;
+          tags.push(`RSI ${Math.round(rsi)} ຕ່ຳ`);
+        } else {
+          tags.push(`RSI ${Math.round(rsi)}`);
+        }
+      }
+
+      const confidence = Math.max(0, Math.min(99, Math.round(adjConfidence)));
+      let finalSignal = 'WAIT';
+      if (candidate === 'BUY' && confidence >= 55) finalSignal = 'BUY';
+      else if (candidate === 'SELL' && confidence >= 55) finalSignal = 'SELL';
+
+      const tagStr = tags.length ? ` | ${tags.join(' ')}` : '';
+      const strategyText = finalSignal === 'BUY'
+        ? `ແຮງຊື້ ${buyPct}%${tagStr}`
+        : finalSignal === 'SELL'
+          ? `ແຮງຂາຍ ${sellPct}%${tagStr}`
+          : candidate !== 'WAIT'
+            ? `ສັນຍານອ່ອນ (${buyPct}%/${sellPct}%)${tagStr}`
+            : `ແຮງຊື້-ຂາຍສູສີ (${buyPct}% vs ${sellPct}%)`;
+
+      return {
+        signal: finalSignal,
+        confidence,
+        buyPct,
+        sellPct,
+        emaTrend,
+        rsi: Math.round(rsi),
+        cvdDir,
+        obRatio,
+        atrPct,
+        strategyText
+      };
+    }
+
+    let bestScannedPairKey = null;
+    function scanAllPairs() {
+      let bestKey = null;
+      let bestScore = -1;
+      Object.keys(PAIRS_CONFIG).forEach(key => {
+        if (isMarketClosed(key)) {
+          PAIRS_CONFIG[key].lastScan = { signal: 'CLOSED', confidence: 0 };
+          return;
+        }
+        const ev = evaluateBuySellPressure(key, 30);
+        PAIRS_CONFIG[key].lastScan = ev;
+        if (ev.signal !== 'WAIT' && ev.confidence > bestScore) {
+          bestScore = ev.confidence;
+          bestKey = key;
+        }
+      });
+      bestScannedPairKey = bestKey;
+      const menu = document.getElementById('pairDropdownMenu');
+      if (menu && menu.classList.contains('active')) {
+        populatePairMenu();
+      }
+    }
+
+    function saveTradingState() {
+      try {
+        localStorage.setItem('dg_stats', JSON.stringify(stats));
+        localStorage.setItem('dg_currentStake', currentStake.toString());
+        localStorage.setItem('dg_history', JSON.stringify(completedTrades.slice(0, 50)));
+        localStorage.setItem('dg_tech_mode', techStrategyMode);
+        if (activeTrade) localStorage.setItem('dg_active_trade', JSON.stringify(activeTrade));
+        else localStorage.removeItem('dg_active_trade');
+      } catch (e) {}
+    }
+
+    function loadTradingState() {
+      try {
+        const savedStats = localStorage.getItem('dg_stats'); if (savedStats) stats = JSON.parse(savedStats);
+        const savedStake = localStorage.getItem('dg_currentStake'); if (savedStake) currentStake = parseFloat(savedStake);
+        const savedHistory = localStorage.getItem('dg_history'); if (savedHistory) completedTrades = JSON.parse(savedHistory);
+        const savedTrade = localStorage.getItem('dg_active_trade'); if (savedTrade) activeTrade = JSON.parse(savedTrade);
+        const savedTechMode = localStorage.getItem('dg_tech_mode'); 
+        if (savedTechMode && (savedTechMode === 'PRESSURE_SHORT' || savedTechMode === 'PRESSURE_FULL')) {
+          techStrategyMode = savedTechMode;
+          document.getElementById('selectTechMode').value = savedTechMode;
+          updateTechDisplayUI();
+        }
+      } catch(e) {}
+    }
+
+    function resetAllTradingData() {
+      if (confirm(I18N[currentLang].resetConfirm)) {
+        stats = { ord: 0, win: 0, loss: 0, draw: 0, currWinStreak: 0, currLossStreak: 0, volume: 0, profit: 0, balance: baseCapital };
+        currentStake = baseStake; completedTrades = []; activeTrade = null;
+        localStorage.removeItem('dg_stats'); localStorage.removeItem('dg_history'); localStorage.removeItem('dg_active_trade'); localStorage.removeItem('dg_currentStake');
+        saveTradingState(); updateStatsUI(); renderHistoryTable(0, false, true); alert(I18N[currentLang].resetSuccess);
+      }
+    }
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    function initAudio() { if (!audioCtx) audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+    function unlockAudioOnInteraction() { initAudio(); if ('speechSynthesis' in window && window.speechSynthesis.speaking === false) { window.speechSynthesis.resume(); } window.removeEventListener('click', unlockAudioOnInteraction); window.removeEventListener('touchstart', unlockAudioOnInteraction); }
+    window.addEventListener('click', unlockAudioOnInteraction); window.addEventListener('touchstart', unlockAudioOnInteraction);
+    
+    function speakVoice(text) {
+      if (!isSoundEnabled) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US'; utterance.rate = 1.0; utterance.volume = 1.0; utterance.pitch = 1.0; 
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    let wsState = 'reconnecting';
+    let wsReconnectAttempts = 0;
+    let wsReconnectTimer = null;
+    let restFallbackTimer = null;
+    let lastLatencyMs = null;
+
+    function updateConnectionUI() {
+      const dot = document.getElementById('connDot');
+      const txt = document.getElementById('connText');
+      if (!dot || !txt) return;
+      dot.className = `conn-dot ${wsState}`;
+      if (Date.now() - lastXrSyncMs < 6000) {
+        dot.className = 'conn-dot online';
+        txt.innerText = 'XR SYNC';
+        return;
+      }
+      if (wsState === 'online') {
+        txt.innerText = lastLatencyMs !== null ? `${lastLatencyMs}ms` : 'Online';
+      } else if (wsState === 'reconnecting') {
+        txt.innerText = wsReconnectAttempts > 0 ? `Retry #${wsReconnectAttempts}` : 'Connecting';
+      } else {
+        txt.innerText = 'Offline';
+      }
+    }
+
+    async function syncBinanceTime() {
+      try {
+        if (Date.now() - lastXrSyncMs < 10000) return;
+        const tStart = Date.now();
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch('https://api.binance.com/api/v3/time', { signal: controller.signal });
+        clearTimeout(tid);
+        const data = await res.json();
+        const latency = Math.round((Date.now() - tStart) / 2);
+        lastLatencyMs = latency;
+        binanceTimeOffsetMs = (data.serverTime + latency) - Date.now();
+        updateConnectionUI();
+      } catch (e) {}
+    }
+
+    function isMarketClosed(pairKey) {
+      if (pairKey === 'PAXGUSDT' || pairKey === 'XAGUSDT') { const day = new Date().getDay(); return (day === 0 || day === 6); }
+      return false;
+    }
+
+    let ws = null; let wsHeartbeatTimer = null;
+    function resetWSHeartbeat() {
+      if (wsHeartbeatTimer) clearTimeout(wsHeartbeatTimer);
+      wsHeartbeatTimer = setTimeout(() => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.close();
+        }
+      }, 8000);
+    }
+
+    function startRestFallback() {
+      if (restFallbackTimer) return;
+      restFallbackTimer = setInterval(async () => {
+        if (wsState === 'online' || (Date.now() - lastXrSyncMs < 6000)) {
+          stopRestFallback();
+          return;
+        }
+        try {
+          const res = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${activePairKey}`);
+          if (res.ok) {
+            const d = await res.json();
+            const p = parseFloat(d.price);
+            if (!isNaN(p) && p > 0) {
+              PAIRS_CONFIG[activePairKey].price = p;
+              if (activeTrade) activeTrade.closePriceSnapshot = p;
+              updatePriceUI();
+            }
+          }
+          await seedPairKlines(activePairKey);
+        } catch (e) {}
+      }, 2500);
+    }
+
+    function stopRestFallback() {
+      if (restFallbackTimer) {
+        clearInterval(restFallbackTimer);
+        restFallbackTimer = null;
+      }
+    }
+
+    function scheduleWSReconnect() {
+      if (wsReconnectTimer) return;
+      if (!navigator.onLine) {
+        wsState = 'offline';
+        updateConnectionUI();
+        startRestFallback();
+        return;
+      }
+      wsReconnectAttempts++;
+      const delay = Math.min(30000, 1000 * Math.pow(2, Math.min(wsReconnectAttempts - 1, 5))) + Math.floor(Math.random() * 400);
+      wsState = 'reconnecting';
+      updateConnectionUI();
+      startRestFallback();
+      wsReconnectTimer = setTimeout(() => {
+        wsReconnectTimer = null;
+        initWebSocket();
+      }, delay);
+    }
+
+    function initWebSocket() {
+      if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
+      if (ws) { ws.onopen = null; ws.onmessage = null; ws.onclose = null; ws.onerror = null; try { ws.close(); } catch (e) {} }
+      if (wsHeartbeatTimer) clearTimeout(wsHeartbeatTimer);
+
+      if (!navigator.onLine) {
+        wsState = 'offline';
+        updateConnectionUI();
+        startRestFallback();
+        return;
+      }
+
+      wsState = 'reconnecting';
+      updateConnectionUI();
+
+      const streams = Object.keys(PAIRS_CONFIG).map(k => `${k.toLowerCase()}@kline_1s`).join('/');
+      ws = new WebSocket(`wss://stream.binance.com:9443/ws/${streams}`);
+      ws.onopen = () => {
+        wsReconnectAttempts = 0;
+        wsState = 'online';
+        stopRestFallback();
+        updateConnectionUI();
+        resetWSHeartbeat();
+      };
+      ws.onmessage = (event) => {
+        resetWSHeartbeat();
+        let data = null;
+        try { data = JSON.parse(event.data); } catch (e) { return; }
+        if (data && data.s && PAIRS_CONFIG[data.s] && data.k) {
+          if (Date.now() - lastXrSyncMs < 6000) return;
+          const pairObj = PAIRS_CONFIG[data.s];
+          upsertCandleFromKline(pairObj, data.k);
+          if (activeTrade && data.s === activePairKey) {
+            activeTrade.closePriceSnapshot = pairObj.price;
+          }
+          if (data.s === activePairKey) updatePriceUI();
+        }
+      };
+      ws.onerror = () => {
+        handleFailsafeDisconnect();
+      };
+      ws.onclose = () => {
+        if (wsHeartbeatTimer) clearTimeout(wsHeartbeatTimer);
+        handleFailsafeDisconnect();
+        scheduleWSReconnect();
+      };
+    }
+
+    function handleFailsafeDisconnect() {
+      if (Date.now() - lastXrSyncMs < 6000) return;
+      if (wsState === 'online') {
+        wsState = navigator.onLine ? 'reconnecting' : 'offline';
+        updateConnectionUI();
+      }
+      if (isBotRunning && !isSignalLocked) {
+        setSignalDisplay("⚠️ ກຳລັງເຊື່ອມຕໍ່ໃໝ່...", "ພັກສັນຍານຊົ່ວຄາວ (REST Fallback ທຳງານຢູ່)", "wait");
+      }
+    }
+
+    window.addEventListener('online', () => {
+      wsReconnectAttempts = 0;
+      initWebSocket();
+      syncBinanceTime();
+      seedPairKlines(activePairKey);
+    });
+    window.addEventListener('offline', () => {
+      wsState = 'offline';
+      updateConnectionUI();
+      if (ws) { try { ws.close(); } catch (e) {} }
+    });
+
+    function getModeLabel(mode) {
+      return mode === 'PRESSURE_SHORT' ? 'ແຮງຊື້-ຂາຍ 15 ວິ' : 'ແຮງຊື້-ຂາຍ 30 ວິ';
+    }
+
+    function generateSignal(atSecond = 10) {
+      if (isSignalLocked) return;
+      if (wsState !== 'online' && (Date.now() - lastXrSyncMs >= 6000)) {
+        setSignalDisplay("⚠️ ລໍຖ້າການເຊື່ອມຕໍ່ສົດ", "ກຳລັງເຊື່ອມຕໍ່ WebSocket ຄືນໃໝ່...", "wait");
+        return;
+      }
+      const activeConfig = PAIRS_CONFIG[activePairKey];
+      const pressureAnalysis = evaluateBuySellPressure(activePairKey, atSecond);
+
+      if (pressureAnalysis.signal === 'WAIT') {
+         setSignalDisplay("⏳ ລໍຖ້າແຮງຊື້-ຂາຍທີ່ຊັດເຈນ", pressureAnalysis.strategyText, "wait");
+         return;
+      }
+      
+      currentSignal = pressureAnalysis.signal;
+      currentAiInfo = pressureAnalysis;
+      isSignalLocked = true;
+
+      if (!hasSpokenVoice) { speakVoice(currentSignal); hasSpokenVoice = true; }
+      const isBuy = currentSignal === 'BUY';
+      setSignalDisplay(
+        isBuy ? `🟢 ຊື້: ${activeConfig.shortName}` : `🔴 ຂາຍ: ${activeConfig.shortName}`,
+        `${pressureAnalysis.strategyText} | ຄວາມແຮງ: ${pressureAnalysis.confidence}%`,
+        isBuy ? "buy" : "sell"
+      );
+      sendNotifications(activeConfig.shortName, currentSignal, activeConfig.price, pressureAnalysis);
+    }
+
+    let lastCyclePhase = null, lastOutcomeDisplay = null;
+    function masterClockLoop() {
+      const activeConfig = PAIRS_CONFIG[activePairKey];
+      const syncedNowMs = Date.now() + binanceTimeOffsetMs;
+      const nowSec = Math.floor(syncedNowMs / 1000);
+      const adjustedSec = nowSec + activeConfig.offset;
+      const cycleSec = adjustedSec % 60; 
+      const isAnalysisPhase = cycleSec < 30; 
+      const remainingSec = isAnalysisPhase ? (30 - cycleSec) : (60 - cycleSec);
+
+      const timerElem = document.getElementById('timerDisplay');
+      if (isMarketClosed(activePairKey)) {
+        timerElem.innerText = "ປິດ"; document.getElementById('phaseBadge').innerText = "ປິດ";
+        setSignalDisplay(I18N[currentLang].marketClosedTitle, I18N[currentLang].marketClosedSub);
+        renderHistoryTable(remainingSec, false); return;
+      }
+
+      if (isSystemVerified && isBotRunning) {
+        timerElem.innerText = remainingSec;
+        if (isAnalysisPhase) {
+          timerElem.classList.remove('gold');
+          document.getElementById('phaseBadge').innerText = I18N[currentLang].analyze;
+          document.getElementById('phaseBadge').className = "phase-badge";
+
+          if (cycleSec === 0) { 
+            currentSignal = null; 
+            currentAiInfo = null; 
+            isSignalLocked = false; 
+            hasSpokenVoice = false; 
+            is10sWaitingActive = false;
+          }
+          
+          if (remainingSec === 30 && lastOutcomeDisplay) { 
+            setSignalDisplay(lastOutcomeDisplay.text, lastOutcomeDisplay.sub, lastOutcomeDisplay.type); 
+          } 
+          else if (remainingSec <= 29 && remainingSec > 15 && !isSignalLocked) { 
+            const tempEval = evaluateBuySellPressure(activePairKey, 30);
+            setSignalDisplay(
+              I18N[currentLang].awaitingTitle,
+              `[${getModeLabel(techStrategyMode)}] ແຮງຊື້ ${tempEval.buyPct}% | ແຮງຂາຍ ${tempEval.sellPct}%`
+            ); 
+          } 
+          else if (remainingSec <= 15 && remainingSec > 10 && !isSignalLocked) { 
+            const tempEval = evaluateBuySellPressure(activePairKey, 15);
+            setSignalDisplay(
+              "🔍 ວິເຄາະແຮງຊື້-ຂາຍ 15 ວິ", 
+              `ແຮງຊື້ (${tempEval.buyPct}%) vs ແຮງຂາຍ (${tempEval.sellPct}%) | ${tempEval.strategyText}`, 
+              "pending"
+            ); 
+          } 
+          else if (remainingSec <= 10 && remainingSec > 5 && !isSignalLocked) {
+            const eval10s = evaluateBuySellPressure(activePairKey, 10);
+            const diff = Math.abs(eval10s.buyPct - eval10s.sellPct);
+
+            if (eval10s.confidence < 56 || diff < 12 || is10sWaitingActive) {
+              is10sWaitingActive = true;
+              setSignalDisplay("🟣 ລໍຖ້າແຮງຊື້-ຂາຍຢືນຢັນ (5 ວິ)", `ແຮງຊື້ ${eval10s.buyPct}% vs ແຮງຂາຍ ${eval10s.sellPct}% | ຍ້າຍໄປຕອນ 5 ວິ...`, "purple");
+            } else {
+              generateSignal(10);
+            }
+          }
+          else if (remainingSec <= 5 && !isSignalLocked) {
+            generateSignal(5);
+          }
+        } else {
+          timerElem.classList.add('gold');
+          document.getElementById('phaseBadge').innerText = I18N[currentLang].waiting;
+          document.getElementById('phaseBadge').className = "phase-badge waiting";
+
+          if (currentSignal && currentSignal !== 'WAIT' && !activeTrade) {
+            const dateObj = new Date(syncedNowMs);
+            const timeStr = `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+            activeTrade = { time: timeStr, pair: activeConfig.shortName, logo: activeConfig.logo, order: currentSignal, entryPrice: activeConfig.price, amount: currentStake, closePriceSnapshot: activeConfig.price };
+            saveTradingState();
+            const isBuy = currentSignal === 'BUY';
+            setSignalDisplay(isBuy ? "🟢 ເປີດອໍເດີ ຊື້" : "🔴 ເປີດອໍເດີ ຂາຍ", `ກຳລັງເທຣດ | ຈຳນວນເງິນ: $${currentStake.toFixed(2)}`, isBuy ? "buy" : "sell");
+          }
+          if (activeTrade && remainingSec <= 1) { activeTrade.closePriceSnapshot = activeConfig.price; }
+        }
+      } else {
+        timerElem.innerText = "--"; document.getElementById('phaseBadge').innerText = "ພ້ອມໃຊ້ງານ";
+        setSignalDisplay(I18N[currentLang].botStoppedTitle, I18N[currentLang].botStoppedSub);
+      }
+
+      const currentPhase = isAnalysisPhase ? 'ANALYZE' : 'WAITING';
+      if (lastCyclePhase === 'WAITING' && currentPhase === 'ANALYZE' && activeTrade) { resolveTradeResult(); }
+      lastCyclePhase = currentPhase;
+      renderHistoryTable(remainingSec, !isAnalysisPhase);
+    }
+
+    function resolveTradeResult() {
+      if (!activeTrade) return;
+
+      const entryPrice = parseFloat(activeTrade.entryPrice.toFixed(8));
+      const rawClosePrice = (activeTrade.closePriceSnapshot !== undefined && activeTrade.closePriceSnapshot !== 0) ? activeTrade.closePriceSnapshot : PAIRS_CONFIG[activePairKey].price;
+      const closePrice = parseFloat(rawClosePrice.toFixed(8));
+
+      let outcome = 'DRAW';
+      if (closePrice > entryPrice) {
+        outcome = activeTrade.order === 'BUY' ? 'WIN' : 'LOSS';
+      } else if (closePrice < entryPrice) {
+        outcome = activeTrade.order === 'SELL' ? 'WIN' : 'LOSS';
+      } else {
+        outcome = 'DRAW';
+      }
+
+      stats.ord++;
+      stats.volume += activeTrade.amount;
+      let pnl = 0;
+
+      if (outcome === 'WIN') {
+        stats.win++; stats.currWinStreak++; stats.currLossStreak = 0; pnl = activeTrade.amount * 0.95; currentStake = baseStake;
+        speakVoice('WIN');
+        lastOutcomeDisplay = { text: '🟢 ຜົນລັບ: ຊະນະ', sub: `+$${pnl.toFixed(2)}`, type: 'buy' };
+      } else if (outcome === 'LOSS') {
+        stats.loss++; stats.currLossStreak++; stats.currWinStreak = 0; pnl = -activeTrade.amount;
+        if (mmStrategy === 'MARTINGALE') currentStake = currentStake * mmMultiplier; else currentStake = baseStake;
+        speakVoice('LOSS');
+        lastOutcomeDisplay = { text: '🔴 ຜົນລັບ: ເສຍ', sub: `-$${activeTrade.amount.toFixed(2)}`, type: 'sell' };
+      } else {
+        stats.draw++; pnl = 0; lastOutcomeDisplay = { text: '⚪ ຜົນລັບ: ສະເໝີ', sub: '$0.00', type: '' };
+      }
+
+      stats.profit += pnl; stats.balance += pnl;
+      completedTrades.unshift({ time: activeTrade.time, pair: activeTrade.pair, logo: activeTrade.logo, order: activeTrade.order, entryPrice: activeTrade.entryPrice, closePrice: closePrice, amount: activeTrade.amount, outcome: outcome, pnl: pnl });
+      activeTrade = null; saveTradingState(); updateStatsUI(); renderHistoryTable(0, false, true); checkTPandSL();
+    }
+
+    function checkTPandSL() {
+      if (targetTakeProfit > 0 && stats.profit >= targetTakeProfit) { isBotRunning = false; updateBotBtnUI(); setSignalDisplay("🎯 ເຖິງເປົ້າກຳໄລແລ້ວ", `ຮອດເປົ້າ +$${targetTakeProfit} ແລ້ວ! ບັອດຢຸດອັດຕະໂນມັດ`, "buy"); speakVoice("Take Profit Target Reached"); } 
+      else if (limitStopLoss > 0 && stats.profit <= -limitStopLoss) { isBotRunning = false; updateBotBtnUI(); setSignalDisplay("🛑 ເຖິງຈຸດຕັດຂາດທຶນແລ້ວ", `ຮອດຈຸດຕັດຂາດທຶນ -$${limitStopLoss} ແລ້ວ! ບັອດຢຸດອັດຕະໂນມັດ`, "sell"); speakVoice("Stop Loss Limit Reached"); }
+    }
+
+    let backgroundWorker = null;
+    function initBackgroundWorker() {
+      const workerCode = `
+        let timer = null;
+        self.onmessage = function(e) {
+          if (e.data === 'start') {
+            if (timer) clearInterval(timer);
+            timer = setInterval(() => { self.postMessage('tick'); }, 500);
+          } else if (e.data === 'stop') {
+            if (timer) clearInterval(timer);
+          }
+        };
+      `;
+      const blob = new Blob([workerCode], { type: 'application/javascript' });
+      backgroundWorker = new Worker(URL.createObjectURL(blob));
+      backgroundWorker.onmessage = function(e) { 
+        if (e.data === 'tick') {
+           if (ws && ws.readyState === WebSocket.CLOSED && !wsReconnectTimer && navigator.onLine) { scheduleWSReconnect(); }
+           masterClockLoop(); 
+        } 
+      };
+      backgroundWorker.postMessage('start');
+    }
+
+    function updatePriceUI() {
+      const priceElem = document.getElementById('pairPrice');
+      const p = PAIRS_CONFIG[activePairKey].price;
+      priceElem.innerText = p ? p.toFixed(p < 10 ? 4 : 2) : "--";
+    }
+
+    function setSignalDisplay(title, sub, className = "") {
+      const titleEl = document.getElementById('signalTitle');
+      const subEl = document.getElementById('signalSub');
+      const bannerEl = document.getElementById('signalBanner');
+      if (titleEl.innerText !== title) titleEl.innerText = title;
+      if (subEl.innerText !== sub) subEl.innerText = sub;
+      const targetClass = `signal-banner ${className}`;
+      if (bannerEl.className !== targetClass) bannerEl.className = targetClass;
+    }
+
+    let lastHistoryRenderKey = "";
+    function renderHistoryTable(remainingSec, isWaitingPhase, force = false) {
+      const key = `${activeTrade ? activeTrade.time + '_' + remainingSec + '_' + isWaitingPhase : 'none'}|${completedTrades.length}|${completedTrades[0] ? completedTrades[0].time + completedTrades[0].outcome : ''}|${activePairKey}`;
+      if (!force && key === lastHistoryRenderKey) return;
+      lastHistoryRenderKey = key;
+
+      const tbody = document.getElementById('historyBody'); let html = ''; const p = PAIRS_CONFIG[activePairKey].price; const decimals = p < 10 ? 4 : 2;
+      if (activeTrade && isWaitingPhase) {
+        const ordText = activeTrade.order === 'BUY' ? 'ຊື້' : 'ຂາຍ';
+        html += `
+          <tr class="row-pending">
+            <td>${activeTrade.time}</td>
+            <td><div class="pair-cell"><img src="${activeTrade.logo}"><span>${activeTrade.pair}</span></div></td>
+            <td class="${activeTrade.order === 'BUY' ? 'badge-buy' : 'badge-sell'}">${ordText}</td>
+            <td>${activeTrade.entryPrice.toFixed(decimals)}</td>
+            <td>...</td>
+            <td class="amt-yellow">$${activeTrade.amount.toFixed(2)}</td>
+            <td style="text-align: right; color: var(--accent-gold);">⏳ ${remainingSec} ວິ</td>
+          </tr>`;
+      }
+      completedTrades.forEach(item => {
+        const ordText = item.order === 'BUY' ? 'ຊື້' : 'ຂາຍ';
+        let rowClass = 'row-draw', resText = '⚪ ສະເໝີ', resColor = 'color: var(--text-main);', cpColor = "var(--text-main)";
+        if (item.outcome === 'WIN') { rowClass = 'row-win'; resText = `+$${(item.amount + item.pnl).toFixed(2)}`; resColor = 'color: var(--accent-green);'; cpColor = item.order === 'BUY' ? "var(--accent-green)" : "var(--accent-red)"; } 
+        else if (item.outcome === 'LOSS') { rowClass = 'row-loss'; resText = `-$${item.amount.toFixed(2)}`; resColor = 'color: var(--accent-red);'; cpColor = item.order === 'BUY' ? "var(--accent-red)" : "var(--accent-green)"; }
+        html += `
+          <tr class="${rowClass}">
+            <td>${item.time}</td>
+            <td><div class="pair-cell"><img src="${item.logo}"><span>${item.pair}</span></div></td>
+            <td class="${item.order === 'BUY' ? 'badge-buy' : 'badge-sell'}">${ordText}</td>
+            <td>${item.entryPrice.toFixed(decimals)}</td>
+            <td><span style="color: ${cpColor}; font-weight: bold;">${item.closePrice.toFixed(decimals)}</span></td>
+            <td class="amt-yellow">$${item.amount.toFixed(2)}</td>
+            <td style="text-align: right; font-weight: 800; ${resColor}">${resText}</td>
+          </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function updateStatsUI() {
+      document.getElementById('valVolume').innerText = `$${stats.volume.toFixed(2)}`;
+      document.getElementById('valProfit').innerText = `${stats.profit >= 0 ? '+' : ''}$${stats.profit.toFixed(2)}`;
+      document.getElementById('valProfit').style.color = stats.profit >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+      document.getElementById('valBalance').innerText = `$${stats.balance.toFixed(2)}`;
+      document.getElementById('valOrd').innerText = stats.ord;
+      document.getElementById('valWin').innerText = stats.win;
+      document.getElementById('valLoss').innerText = stats.loss;
+      document.getElementById('valDraw').innerText = stats.draw;
+      const totalResolved = stats.win + stats.loss;
+      const rate = totalResolved > 0 ? ((stats.win / totalResolved) * 100).toFixed(1) : "0.0";
+      document.getElementById('winRateDisplay').innerText = `${rate}%`;
+    }
+
+    function handleTechModeChange(val) {
+      techStrategyMode = val;
+      updateTechDisplayUI();
+      saveTradingState();
+    }
+
+    function updateTechDisplayUI() {
+      const disp = document.getElementById('aiStatusDisplay');
+      if (techStrategyMode === 'PRESSURE_SHORT') {
+        disp.value = "ເປີດໃຊ້ງານວິເຄາະແຮງຊື້ - ແຮງຂາຍ (15 ວິນາທີ)";
+        disp.style.color = "var(--accent-cyan)";
+      } else {
+        disp.value = "ເປີດໃຊ້ງານວິເຄາະແຮງຊື້ - ແຮງຂາຍ (30 ວິນາທີ)";
+        disp.style.color = "var(--accent-green)";
+      }
+    }
+
+    function clearHistory() { completedTrades = []; localStorage.removeItem('dg_history'); renderHistoryTable(0, false, true); }
+    function toggleBot() { initAudio(); isBotRunning = !isBotRunning; updateBotBtnUI(); }
+    function updateBotBtnUI() { const btn = document.getElementById('btnToggleBot'); if (isBotRunning) { btn.innerText = I18N[currentLang].btnStop; btn.className = "bot-control-btn"; } else { btn.innerText = I18N[currentLang].btnStart; btn.className = "bot-control-btn stopped"; } }
+    
+    function changeTheme(themeMode) { currentTheme = themeMode; document.body.setAttribute('data-theme', themeMode); localStorage.setItem('dg_theme', themeMode); }
+
+    async function sendNotifications(pair, order, price, pressureAnalysis) {
+      const timeStr = new Date().toLocaleTimeString('en-US', { hour12: false });
+      const orderText = order === 'BUY' ? 'ຊື້ 🟢' : 'ຂາຍ 🔴';
+      const formattedPair = pair.includes("USDT") ? `${pair.replace("USDT", "")} USDT` : `${pair} USDT`;
+      if (discordWebhookUrl) { try { fetch(discordWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: "AUTO SIGNAL", embeds: [{ description: `📊 **ຄູ່ເງິນ : ${formattedPair}**\n🔔 **ຄຳສັ່ງ : ${orderText}**\n📈 **ລາຄາ : ${price}**\n⏰ **ເວລາ : ${timeStr}**\n⚡ **ແຮງຊື້/ຂາຍ : ${pressureAnalysis.buyPct}% / ${pressureAnalysis.sellPct}%**`, color: order === 'BUY' ? 0x00E676 : 0xFF1744 }] }) }); } catch (e) {} }
+      if (telegramToken && telegramChatId) { try { fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: telegramChatId, text: `📊 <b>ຄູ່ເງິນ : ${formattedPair}</b>\n🔔 <b>ຄຳສັ່ງ : ${orderText}</b>\n📈 <b>ລາຄາ : ${price}</b>\n⏰ <b>ເວລາ : ${timeStr}</b>\n⚡ <b>ແຮງຊື້/ຂາຍ : ${pressureAnalysis.buyPct}% / ${pressureAnalysis.sellPct}%</b>`, parse_mode: 'HTML' }) }); } catch (e) {} }
+    }
+
+    function populatePairMenu() {
+      const menu = document.getElementById('pairDropdownMenu');
+      if (!menu) return;
+      menu.innerHTML = '';
+      Object.keys(PAIRS_CONFIG).forEach(key => {
+        const pair = PAIRS_CONFIG[key];
+        const item = document.createElement('div');
+        const isBest = key === bestScannedPairKey;
+        const scan = pair.lastScan;
+        let scanHtml = '';
+        if (scan && scan.signal === 'BUY') {
+          scanHtml = `<span class="pair-scan-tag scan-buy">${isBest ? '★ ' : ''}BUY ${scan.confidence}%</span>`;
+        } else if (scan && scan.signal === 'SELL') {
+          scanHtml = `<span class="pair-scan-tag scan-sell">${isBest ? '★ ' : ''}SELL ${scan.confidence}%</span>`;
+        } else if (scan && scan.signal === 'CLOSED') {
+          scanHtml = `<span class="pair-scan-tag scan-wait">ປິດ</span>`;
+        } else {
+          scanHtml = `<span class="pair-scan-tag scan-wait">WAIT</span>`;
+        }
+        item.className = 'pair-option-item' + (key === activePairKey ? ' selected' : '') + (isBest ? ' best-pick' : '');
+        item.innerHTML = `<div class="pair-option-left"><img src="${pair.logo}" alt="${pair.shortName}"><span>${pair.name}</span></div>${scanHtml}`;
+        item.onclick = (e) => {
+          e.stopPropagation();
+          changePair(key);
+          closePairMenu();
+        };
+        menu.appendChild(item);
+      });
+    }
+
+    function togglePairMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('pairDropdownMenu');
+      if (!menu) return;
+      populatePairMenu();
+      menu.classList.toggle('active');
+    }
+
+    function closePairMenu() {
+      const menu = document.getElementById('pairDropdownMenu');
+      if (menu) menu.classList.remove('active');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('pairSelectorWrapper');
+      if (wrapper && !wrapper.contains(e.target)) closePairMenu();
+    });
+
+    async function changePair(key) {
+      activePairKey = key;
+      const p = PAIRS_CONFIG[key];
+      document.getElementById('pairSymbol').innerText = p.name;
+      document.getElementById('pairLogo').src = p.logo;
+      document.getElementById('inputOffset').value = p.offset;
+      fetchOrderBookImbalance(key);
+      if (!p.candles || p.candles.length < 20) seedPairKlines(key);
+      populatePairMenu();
+      updatePriceUI();
+      renderHistoryTable(0, false, true);
+    }
+
+    function switchTab(tabId) { document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active')); if (tabId === 'tabMoney') document.getElementById('tabBtnMoney').classList.add('active'); else if (tabId === 'tabAi') document.getElementById('tabBtnAi').classList.add('active'); else if (tabId === 'tabDisplay') document.getElementById('tabBtnDisplay').classList.add('active'); else if (tabId === 'tabApi') document.getElementById('tabBtnApi').classList.add('active'); document.getElementById(tabId).classList.add('active'); }
+    function openSettings() { document.getElementById('settingsModal').classList.add('active'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('active'); }
+    function handleCapitalChange(val) { const customInput = document.getElementById('inputCustomCapital'); if (val === 'CUSTOM') { customInput.style.display = 'block'; } else { customInput.style.display = 'none'; baseCapital = parseFloat(val); } }
+    function updateOffset(val) { const offsetVal = parseInt(val) || 0; PAIRS_CONFIG[activePairKey].offset = offsetVal; }
+    function saveSettings() { const capSelect = document.getElementById('selectCapital').value; if (capSelect === 'CUSTOM') { const customVal = parseFloat(document.getElementById('inputCustomCapital').value); if (customVal && customVal > 0) baseCapital = customVal; } else { baseCapital = parseFloat(capSelect); } baseStake = parseFloat(document.getElementById('inputBaseStake').value) || 10; mmStrategy = document.getElementById('selectMMType').value; mmMultiplier = parseFloat(document.getElementById('inputMultiplier').value) || 2.0; targetTakeProfit = parseFloat(document.getElementById('inputTakeProfit').value) || 200; limitStopLoss = parseFloat(document.getElementById('inputStopLoss').value) || 500; isSoundEnabled = document.getElementById('selectSoundToggle').value === 'ON'; brokerApiKey = document.getElementById('inputApiKey').value; discordWebhookUrl = document.getElementById('inputWebhook').value; telegramToken = document.getElementById('inputTelegramToken').value; telegramChatId = document.getElementById('inputTelegramChatId').value; saveTradingState(); closeSettings(); }
+
+    /* =========================================================================
+       XR BRIDGE: ຮັບ "ລາຄາ + ເວລາ + OHLC + Volume" ຈາກ Firebase ຫຼື postMessage
+       ========================================================================= */
+    const XR_PAIR_ALIAS = {
+      'GOLD/USDT': 'PAXGUSDT',
+      'SILVER/USDT': 'XAGUSDT'
+    };
+
+    function applyIncomingXrPacket(msg) {
+      if (!msg || isNaN(Number(msg.price))) return;
+
+      const rawPair = msg.symbolKey || msg.pair || '';
+      const symbolKey = XR_PAIR_ALIAS[rawPair] || String(rawPair).replace('/', '').toUpperCase();
+      const pairObj = PAIRS_CONFIG[symbolKey];
+      if (!pairObj) return;
+
+      // ກວດວ່າຂໍ້ມູນເປັນຂໍ້ມູນໃໝ່ແທ້ (ບໍ່ເກົ່າເກີນ 8 ວິນາທີ)
+      if (msg.updatedAt && (Date.now() - Number(msg.updatedAt)) > 8000) return;
+
+      const price = Number(msg.price);
+      pairObj.price = price;
+      lastXrSyncMs = Date.now();
+
+      // ຊິງຄ໌ເວລາ (Time Sync) ໃຫ້ຕົງກັບ XR Trade
+      if (msg.time && !isNaN(Number(msg.time))) {
+        const xrTimeMs = Number(msg.time) * 1000;
+        binanceTimeOffsetMs = xrTimeMs - Date.now();
+      }
+
+      // ປ້ອນແທ່ງທຽນ (OHLCV) ຈາກ XR Trade ເຂົ້າລະບົບວິເຄາະໂດຍກົງ
+      const openPrice = !isNaN(Number(msg.open)) ? Number(msg.open) : price;
+      const highPrice = !isNaN(Number(msg.high)) ? Number(msg.high) : price;
+      const lowPrice  = !isNaN(Number(msg.low))  ? Number(msg.low)  : price;
+      const totalVol  = !isNaN(Number(msg.volume)) ? Number(msg.volume) : 0;
+      const isUp      = price >= openPrice;
+      const candleT   = msg.time ? Number(msg.time) * 1000 : Date.now();
+
+      upsertCandleFromKline(pairObj, {
+        t: candleT,
+        o: openPrice,
+        h: highPrice,
+        l: lowPrice,
+        c: price,
+        v: totalVol,
+        V: isUp ? totalVol : 0,
+        x: false
+      });
+
+      if (activeTrade && symbolKey === activePairKey) {
+        activeTrade.closePriceSnapshot = price;
+      }
+      if (symbolKey === activePairKey) {
+        updatePriceUI();
+        updateConnectionUI();
+      }
+    }
+
+    // 1) ຮັບຜ່ານ postMessage (ໃນເຄື່ອງດຽວກັນ)
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (!msg || msg.type !== 'XR_PRICE_ONLY') return;
+      applyIncomingXrPacket(msg);
+    });
+
+    // 2) ດຶງຂໍ້ມູນສົດຈາກ Firebase Realtime Database (ຂ້າມໂທລະສັບໄດ້ທຸກເຄື່ອງ!)
+    function startFirebasePolling() {
+      setInterval(async () => {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/xr_live.json`, { cache: "no-store" });
+          if (!res.ok) return;
+          const allPairs = await res.json();
+          if (!allPairs || typeof allPairs !== "object") return;
+
+          Object.keys(allPairs).forEach(symKey => {
+            applyIncomingXrPacket(allPairs[symKey]);
+          });
+        } catch (e) {}
+      }, 600);
+    }
+
+    window.addEventListener('load', async () => {
+      changeTheme('dark'); 
+      resetDataOnFreshSession(); loadTradingState(); populatePairMenu(); updateBotBtnUI();
+      const initPair = PAIRS_CONFIG[activePairKey]; document.getElementById('inputOffset').value = initPair.offset;
+      startFirebasePolling();
+      await syncBinanceTime();
+      await seedInitialKlines();
+      fetchOrderBookImbalance(activePairKey);
+      initWebSocket();
+      updateStatsUI(); updatePriceUI(); initBackgroundWorker();
+      setInterval(syncBinanceTime, 60000);
+      setInterval(() => fetchOrderBookImbalance(activePairKey), 2500);
+      setInterval(scanAllPairs, 4000);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
